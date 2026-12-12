@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LURALAIN 24 — 5人の仲間と出会うAIの物語・音楽・映像、そして新しいクリエイター</title>
+<meta name="description" content="LURALAIN 24 — 5人の仲間と出会うAIの物語・音楽・映像、そして新しいクリエイター">
+<meta property="og:title" content="LURALAIN 24">
+<meta property="og:description" content="5人の仲間と出会うAIの物語・音楽・映像、そして新しいクリエイター">
+<link rel="alternate" hreflang="ko" href="https://24.luralain.com/">
+<link rel="alternate" hreflang="en" href="https://24.luralain.com/en/">
+<link rel="alternate" hreflang="ja" href="https://24.luralain.com/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 다정한 아이돌 유닛 공식 팬 홈. 짧은 존댓말.
+   IDEA: 카페 루라라인 2층 방송국의 '출근 명찰판' — 다섯 명이 나란히 서 있고, 누르면 명찰 카드가 펼쳐짐.
+   PICTURE: 첫 화면 핑크 무대 위에 다섯 명 전신 그림이 나란히, 아래 각자 이미지 컬러 띠.
+   COLOUR/TYPE: 로고 핑크 #ec4f86 바탕, 흰색 받침, 청록 #19a98c 포인트. 인물별 이미지 컬러. Jua 제목 + Noto Sans KR 본문.
+   LAYOUT: 상단 메뉴 → 무대 → 친구들 → 이야기 → 쇼츠 → 놀이터 → 팬 공간 → 바닥글. 600px 아래는 한 줄씩. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fa,#1a1220);--ink:light-dark(#2a1a24,#f6eaf0);--soft:light-dark(#6c5663,#c9b4c1);
+--card:light-dark(#ffffff,#2a1d31);--line:light-dark(#f1d6e2,#43304b);
+--pink:#ec4f86;--pinkd:light-dark(#d63b73,#ff6c9d);--teal:#19a98c;--stage:light-dark(#ec4f86,#7a2850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lede{color:var(--soft);margin:.5em 0 1.6em;max-width:60ch}
+.lang{display:flex;gap:4px;flex:none}.lang a{font-size:13px;font-weight:700;text-decoration:none;color:var(--soft);padding:4px 8px;border-radius:99px;border:1px solid var(--line)}.lang a[aria-current]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.draft{background:#19a98c;color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:Jua;font-size:22px;color:var(--pinkd);text-decoration:none;flex:none}
+.logo b{color:var(--teal);font-weight:400}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;color:var(--soft)}
+.menu a:hover,.menu a:focus-visible{background:var(--line);color:var(--ink)}
+.live{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;text-decoration:none;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* 무대 */
+.stage{background:var(--stage);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.stage:before{content:"";position:absolute;inset:auto -10% -40px;height:190px;background:radial-gradient(60% 100% at 50% 100%,rgba(255,255,255,.35),transparent 70%)}
+.stage .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:end;position:relative}
+.tagline{margin:0 0 10px;font-weight:700;font-size:16px;opacity:.95}
+.stage h1{font-size:clamp(40px,6vw,64px)}
+.stage p{font-size:17px;opacity:.95;max-width:34ch;margin:16px 0 22px}
+.stage .cta{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(36px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;text-decoration:none;font-weight:700;background:#fff;color:#c2305f;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.line{display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1vw,14px);height:clamp(300px,40vw,460px)}
+.line button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;transition:transform .25s}
+.line button:hover,.line button:focus-visible{transform:translateY(-8px)}
+.line button:focus-visible img{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
+.line img{height:92%;width:auto;filter:drop-shadow(0 10px 10px rgba(80,0,30,.25))}
+.line span{position:absolute;bottom:6px;background:var(--c);color:#fff;font-family:Jua;font-size:17px;padding:2px 12px;border-radius:99px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+/* 친구들 */
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pick button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--c);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pick button[aria-selected=true]{background:var(--c);color:#fff}
+.pick button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tag{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);position:relative;overflow:hidden}
+.tag:before{content:"";position:absolute;inset:0 auto 0 0;width:300px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,var(--card)));opacity:.9}
+.tag .fig2{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:360px}
+.tag .fig2 img{height:380px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.tag h3{font-size:clamp(34px,4vw,46px);color:var(--cd)}
+.who{color:var(--soft);margin:6px 0 14px}
+.quote{font-family:Jua;font-size:21px;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts dt{font-size:13px;color:var(--soft)}
+.facts dd{margin:2px 0 0}
+.cheer{display:inline-block;margin-top:18px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--cd);padding:8px 14px;border-radius:12px;font-weight:700}
+/* 이야기 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.ep .th{height:230px;overflow:hidden;background:var(--line)}
+.ep .th img{width:100%;height:auto;display:block}
+.ep .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ep small{color:var(--teal);font-weight:700}
+.ep h3{font-size:24px}
+.ep p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.ep .go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--pinkd)}
+.novel .th{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#8ed9c6,#19a98c);color:#fff;font-family:Jua;font-size:28px;text-align:center;padding:20px}
+/* 쇼츠 */
+.shorts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sh{flex:0 0 min(78%,220px);scroll-snap-align:start;aspect-ratio:9/14;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.sh:after{content:"▶";position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px}
+.sh b{font-family:Jua;font-weight:400;font-size:22px;line-height:1.15}
+.sh small{opacity:.9;margin-top:6px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{min-height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+/* 놀이터 */
+.play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pl{border-radius:24px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:220px;color:#fff}
+.pl h3{font-size:26px}
+.pl p{margin:0;opacity:.95}
+.pl .go{margin-top:auto;font-weight:700}
+.pl img{width:120px;height:auto;align-self:flex-end;margin-top:-10px}
+/* 팬 공간 */
+.fan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.box h3{font-size:26px;margin-bottom:10px}
+.box ol,.box ul{margin:0;padding-left:1.2em}
+.box li{margin:6px 0}
+.empty{border:2px dashed var(--line);border-radius:18px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.ht{min-height:48px;padding:6px 18px;border-radius:16px;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.ht small{font-weight:400;opacity:.9;font-size:13px}
+.ht:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.copied{color:var(--teal);font-weight:700}
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gd .ok{border-top:6px solid var(--teal)}.gd .no{border-top:6px solid var(--pink)}.gd .ask{border-top:6px solid #9c7fd1}
+.gd .mail{margin:14px 0 0;font-weight:700}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+@media(max-width:860px){.gd{grid-template-columns:1fr}}
+.kicker{margin:0 0 6px;font-weight:700;color:var(--teal);font-size:15px}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.rank .n{font-family:Jua;font-size:26px;color:var(--pinkd);text-align:center;line-height:1.2}
+.rank h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:17px;line-height:1.35}
+.rank .by{color:var(--soft);font-size:14px}
+.rank p{margin:4px 0 0;font-size:15px}
+.rank .why{display:inline-block;margin-top:6px;font-size:13px;color:var(--soft);background:var(--line);border-radius:8px;padding:2px 8px}
+.rank a.orig{flex:none;align-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.rank .noorig{align-self:center;font-size:13px;color:var(--soft);white-space:nowrap}
+.more{margin-top:14px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.how{color:var(--soft);font-size:14px;margin:0 0 14px}
+.lede .en,.rank .en,.how .en{display:block;font-size:.88em;opacity:.75;margin-top:4px}.upd{font-weight:700;margin:6px 0 12px}
+.feat{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;background:#111;color:#f2f2f2;border-radius:22px;padding:18px;margin-bottom:16px}
+.feat img{width:100%;height:auto;border-radius:12px;display:block}
+.feat h3{font-size:28px}.feat p{margin:8px 0 0;opacity:.9}.feat a{color:#fff;font-weight:700}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dates,.crit{list-style:none;margin:0;padding:0}
+.dates li{padding:8px 0;border-top:1px solid var(--line)}.dates b{display:block;font-family:Jua;font-weight:400;font-size:20px;color:var(--pinkd)}
+.crit li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.crit span{color:var(--soft)}
+.soft{color:var(--soft);font-size:15px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.aw,.sub{grid-template-columns:1fr}}
+@media(max-width:600px){.rank li{grid-template-columns:36px minmax(0,1fr)}.rank a.orig,.rank .noorig{grid-column:2}.feat{grid-template-columns:110px minmax(0,1fr)}}
+footer{background:light-dark(#2a1a24,#0f0a12);color:#f6eaf0}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:6px 0;font-size:15px}
+footer .ai{grid-column:1/-1;border-top:1px solid #4a3442;padding-top:16px;font-size:14px;color:#cdb6c3}
+@media(max-width:860px){.stage .in{grid-template-columns:1fr}.stage .cta{padding-bottom:8px}.play{grid-template-columns:1fr}.fan{grid-template-columns:1fr}footer .in{grid-template-columns:1fr}}
+@media(max-width:600px){.menu{display:none}.line{height:300px;gap:0}.tag{grid-template-columns:1fr}.tag:before{width:auto;height:300px;inset:0 0 auto 0}.tag .fig2{min-height:280px}.tag .fig2 img{height:290px}.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body{font-family:"Noto Sans JP","Noto Sans KR",sans-serif}h1,h2,h3,.logo,.quote,.sh b,.rank .n,.dates b,.line span,.novel .th,.empty b{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif!important;font-weight:700}.rank h3{font-family:"Noto Sans JP",sans-serif}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#top">LURALAIN <b>24</b></a>
+  <div class="menu">
+    <a href="#friends">私たちの作品</a><a href="#discover">週間AIチャート</a><a href="#awards">AIアワード</a><a href="#fan">ファンスペース</a><a href="#guide">二次創作ガイド</a>
+  </div>
+  <span class="lang"><a href="../" hreflang="ko">한국어</a><a href="../en/" hreflang="en">EN</a><a href="../ja/" hreflang="ja" aria-current="page">日本語</a></span>
+  <a class="live" href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/live"><i></i>ライブを見る</a>
+</div></nav>
+
+<header class="band stage" id="top"><div class="in">
+  <div>
+    <p class="tagline">LURALAIN 24 · 5人の仲間と出会うAIの物語・音楽・映像、そして新しいクリエイター</p>
+    <h1>AIで作った物語と歌が集まる場所</h1>
+    <p>トリ・ナビ・ユナ・ココ・ルナが自分たちで作ったウェブトゥーン・小説・歌をお届けし、世界のAI作品を選んでご紹介します。</p>
+    <div class="cta">
+      <a class="btn" href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/live">今すぐライブを見る</a>
+      <a class="btn ghost" href="#discover">週間AIチャートを見る</a>
+    </div>
+  </div>
+  <div class="line" id="line"></div>
+</div></header>
+
+<section class="band" id="friends"><div class="in">
+  <p class="kicker">私たちが作った作品</p>
+  <h2>5人の仲間</h2>
+  <p class="lede">このサイトの作品を作り、紹介している5人です。絵をタップするか名前を選ぶと名札が切り替わります。</p>
+  <div class="pick" id="pick" role="tablist" aria-label="メンバーを選ぶ"></div>
+  <article class="tag" id="tag" role="tabpanel" aria-live="polite"></article>
+</div></section>
+
+<section class="band" id="story" style="background:light-dark(#fdeef4,#211727)"><div class="in">
+  <h2>ウェブトゥーン・小説</h2>
+  <p class="lede">第1期：投資の勉強会で出会った5人が、それぞれの夢に向かって個人配信を始める物語です。</p>
+  <div class="grid">
+    <a class="ep" href="https://youtu.be/Xc5PJq36T3E"><div class="th"><img src="../ep01-top.jpg" alt="ウェブトゥーン第1話の最初の場面"></div>
+      <div class="tx"><small>ウェブトゥーン 第1期 第1話</small><h3>2階カフェのふしぎな勉強会</h3><p>5人が初めて出会う日。29コマ。</p><span class="go">ショートで見る</span></div></a>
+    <a class="ep" href="https://youtu.be/V34afkYo5sI"><div class="th"><img src="../ep02-top.jpg" alt="ウェブトゥーン第2話の最初の場面"></div>
+      <div class="tx"><small>ウェブトゥーン 第1期 第2話</small><h3>負けない方法</h3><p>初めての個人配信、そしてミスを隠さないこと。12コマ。</p><span class="go">ショートで見る</span></div></a>
+    <div class="ep novel"><div class="th">小説 第1期 第1話</div>
+      <div class="tx"><small>小説</small><h3>2階カフェのふしぎな勉強会</h3><p>ウェブトゥーン第1話と同じ日を、トリの目線でたどります。（韓国語）</p><span class="go" style="color:var(--soft)">読むページを準備中です</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="shorts"><div class="in">
+  <h2>ショート</h2>
+  <p class="lede">短く楽しむ5人の仲間。タップするとYouTubeで開きます。</p>
+  <div class="shorts" id="sh"></div>
+  <div class="row"><button type="button" id="prev" aria-label="前へ">‹</button><button type="button" id="next" aria-label="次へ">›</button></div>
+</div></section>
+
+<section class="band" id="play" style="background:light-dark(#eaf8f4,#14211f)"><div class="in">
+  <h2>あそび場</h2>
+  <p class="lede">配信を見ながら1回あそんでみてください。スマホでもできます。（ゲームは韓国語です）</p>
+  <div class="play">
+    <a class="pl" style="background:#d9608f" href="https://sites.google.com/view/24bc-news/game"><h3>トリのカフェ代打</h3><p>ココがお休みの日、トリが1日だけカフェを任されました。注文を受けてドリンク作り。</p><span class="go">あそぶ</span></a>
+    <a class="pl" style="background:#3f8fd6" href="https://sites.google.com/view/24bc-news/run"><h3>雲の上の金平糖ラン</h3><p>メンバーを1人選んで雲のボードで走ります。黒い雲はジャンプ！</p><span class="go">あそぶ</span></a>
+    <div class="pl" style="background:#19a98c"><h3>ポロンちゃん</h3><p>5人が一緒に育てている空の赤ちゃんクジラ。浮かぶときに「ポロン」と音がします。</p><img src="../porong.webp" alt="ポロンちゃん"></div>
+  </div>
+</div></section>
+
+<section class="band" id="discover" style="background:light-dark(#f2f6ff,#141a26)"><div class="in">
+  <p class="kicker">世界のAI作品</p>
+  <h2>週間AIチャート</h2>
+  <p class="lede">AIで作られた音楽・映画・ドラマを、ジャンルごとに毎週1位から50位までまとめ、作品ごとに私たちのコメントを添えています。作者の許可をいただくまでは、タイトル・作者・私たちのコメント・元の作品へのリンクだけを載せています。</p>
+  <p class="upd" id="chartupd"></p>
+  <div class="pick" id="cat" role="tablist" aria-label="ジャンルを選ぶ"></div>
+  <div id="catbody" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="awards"><div class="in">
+  <p class="kicker">年末特集</p>
+  <h2>LURALAIN24 AI Awards 2026</h2>
+  <p class="lede">今年AIで作られた作品を5人の仲間が審査する授賞式です。点数と講評はAIが基準表どおりに書き、運営は権利・政治・宗教の問題だけを確認します。</p>
+  <div class="aw">
+    <div class="box"><h3>日程（日本時間）</h3><ul class="dates">
+      <li><b>12月14日</b>候補発表</li><li><b>12月21〜27日</b>ライブチャット投票</li><li><b>12月30日 夜8時</b>ライブ授賞式</li></ul></div>
+    <div class="box"><h3>部門</h3><p>音楽 · 映画 · ドラマ · アニメ · ミュージックビデオ · バーチャルアーティスト</p><p class="soft">私たちの配信部門：私たちの歌賞 · おしゃべりコンビ賞 · ショート賞 · 視聴者人気賞</p></div>
+    <div class="box"><h3>審査基準</h3><ul class="crit">
+      <li>独創性<span>ユナ</span></li><li>演出<span>ナビ</span></li><li>完成度<span>トリ</span></li><li>AI活用の創造性<span>ココ</span></li><li>総合<span>ルナ</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="submit" style="background:light-dark(#fdeef4,#211727)"><div class="in sub">
+  <div><p class="kicker">まもなくオープン</p><h2>AIクリエイター作品の応募</h2>
+  <p class="lede">AIで作った作品を送っていただければ、5人が見て、サイトと配信でご紹介します。応募フォームは準備中です。</p></div>
+  <div class="box"><h3>応募に必要なもの</h3><ul>
+    <li>作品のリンクと作者名（アカウント）</li><li>使ったAIツールと、ご自身で手がけた作業</li><li>紹介の範囲：タイトル・紹介のみ / 短い場面まで</li><li>連絡先</li></ul>
+    <p class="soft">お問い合わせ contact@luralain.com</p></div>
+</div></section>
+
+<section class="band" id="fan"><div class="in">
+  <h2>ファンスペース</h2>
+  <p class="lede">イラスト・文章・動画を作ったら、ハッシュタグを付けてご自身のSNSに投稿してください。私たちが見て回り、選んでここと配信でご紹介します。</p>
+  <div class="tags">
+    <button type="button" class="ht" data-t="#LURALAIN24art">#LURALAIN24art<small>海外ファン・日本のファン</small></button>
+    <button type="button" class="ht" data-t="#루라라인24팬아트">#루라라인24팬아트<small>イラスト（韓国語タグ）</small></button>
+    <button type="button" class="ht" data-t="#루라라인24팬픽">#루라라인24팬픽<small>ファンフィク（韓国語タグ）</small></button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+  <div class="fan">
+    <div class="box">
+      <h3>ご紹介の流れ</h3>
+      <ol>
+        <li>Xやインスタグラムに、上のハッシュタグを付けて投稿してください。</li>
+        <li>作品を選んだら、まずコメントかメッセージでお伺いします。許可をいただいた作品だけをご紹介します。</li>
+        <li>ご紹介のときは、作者名（アカウント）と元の投稿のリンクを必ず一緒に載せます。</li>
+        <li>取り下げたいときはいつでもお知らせください。すぐに取り下げます。</li>
+      </ol>
+    </div>
+    <div class="empty"><div><b style="font-family:Jua;font-size:22px;color:var(--pinkd)">最初のファン作品をお待ちしています</b><br>ご紹介した作品がここに順番に並びます。</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="guide" style="background:light-dark(#f4f0ff,#1c1729)"><div class="in">
+  <h2>二次創作ガイドライン</h2>
+  <p class="lede">5人の仲間で何かを作るときは、次のことを守ってください。この範囲なら、事前の許可は要りません。</p>
+  <div class="gd">
+    <div class="box ok"><h3>OKなこと</h3><ul>
+      <li>ファンアート、ファンフィク、漫画、落書き、GIF</li>
+      <li>プロフィール画像・壁紙として使う（個人利用）</li>
+      <li>ライブ・ショートを短く切り抜いて紹介する。元の動画のリンクも一緒に載せてください</li>
+      <li>公式イラストを参考に描く</li>
+    </ul></div>
+    <div class="box no"><h3>NGなこと</h3><ul>
+      <li>露出の多い表現や性的な表現、行き過ぎた暴力表現</li>
+      <li>実在の人物・団体を巻き込んだり、おとしめたりする内容</li>
+      <li>宗教・政治の主張にキャラクターを使うこと</li>
+      <li>公式のように装うこと、公式ロゴをそのまま使うこと</li>
+      <li>公式のイラスト・動画をほぼそのまま再投稿すること</li>
+      <li>投資の勧誘や商品広告にキャラクターを使うこと</li>
+    </ul></div>
+    <div class="box ask"><h3>先にご相談ください</h3><ul>
+      <li>グッズ・本など、お金をいただいて売るもの</li>
+      <li>会社・お店の名前で行う活動</li>
+      <li>このリストになくて迷うこと</li>
+    </ul><p class="mail">contact@luralain.com</p></div>
+  </div>
+  <p class="note">5人はみんな成人です。このガイドラインは変わることがあり、変わったときはこのページに日付とともにお知らせします。</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><h3>見に行く</h3><ul>
+    <li><a href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g">YouTube LURALAIN 24</a></li>
+    <li><a href="https://www.instagram.com/luralain24/">Instagram @luralain24</a></li>
+    <li><a href="https://x.com/luralain24">X @luralain24</a></li>
+    <li><a href="https://www.tiktok.com/@luralain24">TikTok @luralain24</a></li></ul></div>
+  <div><h3>もっと見る</h3><ul>
+    <li><a href="https://sites.google.com/view/24bc-news">配信ツール・ご利用案内（韓国語）</a></li>
+    <li><a href="https://sites.google.com/view/24bc-news/privacy">プライバシーポリシー（韓国語）</a></li></ul></div>
+  <div><h3>お問い合わせ</h3><ul><li>contact@luralain.com</li></ul></div>
+  <p class="ai">AIツールを使用しています。</p>
+</div></footer>
+
+<script>
+{
+const F=[
+ {id:'tori',n:'トリ',c:'#3fbf9a',cd:'light-dark(#1d8c6c,#6fe0bf)',ears:'白うさぎ',role:'アンカー',age:25,nick:'ドジっ子アンカー',q:'「さあさあ〜今日のニュース、始めますね！」',one:'原稿の前ではプロ、終わればドジっ子',mark:'マイク',color:'ミント',hobby:'ニュース原稿の音読、カラオケ',dream:'ニュースアンカー、今はニュースの個人配信',charm:'耳。気分が全部耳に出ます',cheer:'トリ！今日のニュース！'},
+ {id:'nabi',n:'ナビ',c:'#2f3f7a',cd:'light-dark(#2f3f7a,#a9b7ff)',ears:'黒猫',role:'解説',age:28,nick:'ナビ先輩',q:'「悪くないですね。」',one:'クールで正確な原則主義者、でも中身はやさしい',mark:'時計',color:'紺色',hobby:'経済記事のスクラップ、数独',dream:'誰にでもわかるやさしい経済解説の配信',charm:'ほめるときだけ赤くなる耳の先',cheer:'ナビ！数字は正確に！'},
+ {id:'yuna',n:'ユナ',c:'#9c7fd1',cd:'light-dark(#6f50a8,#cdb7f5)',ears:'茶色のキツネ',role:'場所・家事',age:29,nick:'マスター、みんなのお姉さん',q:'「まずはお茶でも飲んでから考えましょう。」',one:'みんなのお姉さん、解決策はいつもシンプル',mark:'ティーカップ',color:'ラベンダー',hobby:'お菓子作り、鉢植え、編み物',dream:'カフェの2階を町の放送局に',charm:'手をパンと1回たたけば、みんな静かになります',cheer:'ユナさん！お茶にしましょう！'},
+ {id:'coco',n:'ココ',c:'#f08a2c',cd:'light-dark(#c0610c,#ffb36b)',ears:'金色の子犬',role:'天気・応援',age:23,nick:'晴れっ子',q:'「明日は絶対に晴れです！」',one:'天真らんまんなおっちょこちょい、応援も1番ミスも1番',mark:'太陽',color:'みかん色',hobby:'空の写真、天気当て、ダンスのまね',dream:'気象キャスター、まずは天気配信から',charm:'アホ毛。晴れると立つそうです（本人談）',cheer:'ココ！明日は晴れ！'},
+ {id:'luna',n:'ルナ',c:'#1f8f96',cd:'light-dark(#156d73,#7fd6dc)',ears:'紺色の猫',role:'配信・技術',age:24,nick:'止まらない人',q:'「……配信は、止まりません。」',one:'存在感の薄い、物静かなゲーマー兼エンジニア',mark:'電源ボタン',color:'青緑',hobby:'ゲーム、古いノートPCの修理',dream:'24時間止まらないチャンネル',charm:'技術の話になると早口になって目が輝きます',cheer:'ルナ！止まらない！'}
+];
+const S=[
+ {t:'ウェブトゥーン第1話',s:'2階カフェのふしぎな勉強会',u:'https://youtu.be/Xc5PJq36T3E',c:'#ec4f86'},
+ {t:'ウェブトゥーン第2話',s:'負けない方法',u:'https://youtu.be/V34afkYo5sI',c:'#9c7fd1'},
+ {t:'雲の上の金平糖ラン',s:'ゲームのお試し',u:'https://youtu.be/Ni-yL52mEMw',c:'#3f8fd6'},
+ {t:'キャラクタートーク',s:'チャンネルのショート一覧でもっと見る',u:'https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/shorts',c:'#f08a2c'},
+ {t:'今日のショート',s:'新しい順に',u:'https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/shorts',c:'#1f8f96'}
+];
+const $=s=>document.querySelector(s);
+const line=$('#line'),pick=$('#pick'),tag=$('#tag');
+line.innerHTML=F.map(f=>`<button type="button" data-id="${f.id}" style="--c:${f.c}" aria-label="${f.n}の名札を見る"><img src="../${f.id}-cut.webp" alt="${f.n}"><span>${f.n}</span></button>`).join('');
+pick.innerHTML=F.map(f=>`<button type="button" role="tab" data-id="${f.id}" style="--c:${f.c}">${f.n}</button>`).join('');
+function show(id,jump){
+  const f=F.find(x=>x.id===id)||F[0];
+  tag.style.setProperty('--c',f.c);tag.style.setProperty('--cd',f.cd);
+  tag.innerHTML=`<div class="fig2"><img src="../${f.id}-cut.webp" alt="${f.n}の全身イラスト"></div>
+  <div><h3>${f.n}</h3><p class="who">${f.ears}の耳 · ${f.age}歳 · チームの${f.role}担当 · あだ名「${f.nick}」</p>
+  <p class="quote">${f.q}</p>
+  <dl class="facts">
+   <div><dt>ひとことで</dt><dd>${f.one}</dd></div>
+   <div><dt>夢</dt><dd>${f.dream}</dd></div>
+   <div><dt>チャームポイント</dt><dd>${f.charm}</dd></div>
+   <div><dt>趣味</dt><dd>${f.hobby}</dd></div>
+   <div><dt>シンボル</dt><dd>${f.mark}</dd></div>
+   <div><dt>イメージカラー</dt><dd>${f.color}</dd></div>
+  </dl><span class="cheer">応援コール · ${f.cheer}</span></div>`;
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===f.id));
+  try{localStorage.setItem('fav',f.id)}catch(e){}
+  if(jump)$('#friends').scrollIntoView();
+}
+line.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+let fav='tori';try{fav=localStorage.getItem('fav')||'tori'}catch(e){}
+show(fav);
+const sh=$('#sh');
+sh.innerHTML=S.map(s=>`<a class="sh" style="--c:${s.c}" href="${s.u}"><b>${s.t}</b><small>${s.s}</small></a>`).join('');
+const step=d=>{const w=sh.firstElementChild.getBoundingClientRect().width+14;sh.scrollBy({left:d*w,behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const CAT=[{"id":"webtoon","n":"ウェブトゥーン・小説","how":"","items":[]}];
+
+let CATS=CAT;const cat=$('#cat'),cb=$('#catbody');
+function tabs(){cat.innerHTML=CATS.map(c=>`<button type="button" role="tab" data-id="${c.id}" style="--c:var(--pink)">${c.n_ja||c.n}</button>`).join('')}tabs();
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function row(x){return `<li><span class="n">${x.r}</span><div><h3>${esc(x.t)}</h3><span class="by">${esc(x.c_ja||x.c)}</span>${(x.m_ja||x.m_en||x.m)?`<p>${esc(x.m_ja||x.m_en||x.m)}</p>`:''}<span class="why">${esc(x.b_ja||x.b)}</span></div>${x.u?`<a class="orig" href="${esc(x.u)}">元の作品を見る</a>`:'<span class="noorig">リンク確認中</span>'}</li>`}
+function showCat(id,all){
+  const c=CATS.find(x=>x.id===id)||CATS[0];
+  cat.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===c.id));
+  if(!c.items.length){cb.innerHTML='<div class="empty"><div><b style="font-family:Jua;font-size:22px;color:var(--pinkd)">AIウェブトゥーン・小説を探しています</b><br>ご紹介する作品を選んでいるところです。おすすめがあれば contact@luralain.com までお知らせください。</div></div>';return}
+  const list=all?c.items:c.items.slice(0,10);
+  cb.innerHTML=(c.feat?`<div class="feat"><img src="../wachholz.jpg" alt="The Cinema That Never Was ポスター"><div><small>作者の許可をいただき、ポスターも一緒にご紹介しています</small><h3>The Cinema That Never Was</h3><p>Mark Wachholz · YouTube Particle Panic · Instagram @mark_wachholz · X @Magiermogul</p><p><a href="https://youtu.be/dfludfofQGw">元の動画を見る</a></p></div></div>`:'')+
+   `<p class="how">${esc(c.how_ja||c.how_en||c.how)}</p><ol class="rank">${list.map(row).join('')}</ol>`+
+   (c.items.length>10&&!all?`<button type="button" class="more" data-id="${c.id}">${c.items.length}件すべて見る</button>`:'');
+}
+cat.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCat(b.dataset.id)});
+cb.addEventListener('click',e=>{const b=e.target.closest('.more');if(b)showCat(b.dataset.id,true)});
+showCat('music');
+fetch('../charts/latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.cats||!d.cats.length)return;const w=CAT.find(x=>x.id==='webtoon');CATS=d.cats.concat(w?[w]:[]);tabs();showCat(CATS[0].id);const u=d.updated.split('-');$('#chartupd').textContent=`${+u[1]}月${+u[2]}日更新`}).catch(()=>{});
+document.querySelectorAll('.ht').forEach(b=>b.addEventListener('click',async()=>{const c=$('#copied');try{await navigator.clipboard.writeText(b.dataset.t);c.textContent=b.dataset.t+' をコピーしました'}catch(e){c.textContent='長押ししてコピーしてください'}}));
+}
+</script>
+</body>
+</html>

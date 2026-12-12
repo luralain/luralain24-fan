@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LURALAIN 24 — AI stories, music and videos with five friends, plus new creators</title>
+<meta name="description" content="LURALAIN 24 — AI stories, music and videos with five friends, plus new creators">
+<meta property="og:title" content="LURALAIN 24">
+<meta property="og:description" content="AI stories, music and videos with five friends, plus new creators">
+<link rel="alternate" hreflang="ko" href="https://24.luralain.com/">
+<link rel="alternate" hreflang="en" href="https://24.luralain.com/en/">
+<link rel="alternate" hreflang="ja" href="https://24.luralain.com/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 다정한 아이돌 유닛 공식 팬 홈. 짧은 존댓말.
+   IDEA: 카페 루라라인 2층 방송국의 '출근 명찰판' — 다섯 명이 나란히 서 있고, 누르면 명찰 카드가 펼쳐짐.
+   PICTURE: 첫 화면 핑크 무대 위에 다섯 명 전신 그림이 나란히, 아래 각자 이미지 컬러 띠.
+   COLOUR/TYPE: 로고 핑크 #ec4f86 바탕, 흰색 받침, 청록 #19a98c 포인트. 인물별 이미지 컬러. Jua 제목 + Noto Sans KR 본문.
+   LAYOUT: 상단 메뉴 → 무대 → 친구들 → 이야기 → 쇼츠 → 놀이터 → 팬 공간 → 바닥글. 600px 아래는 한 줄씩. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fa,#1a1220);--ink:light-dark(#2a1a24,#f6eaf0);--soft:light-dark(#6c5663,#c9b4c1);
+--card:light-dark(#ffffff,#2a1d31);--line:light-dark(#f1d6e2,#43304b);
+--pink:#ec4f86;--pinkd:light-dark(#d63b73,#ff6c9d);--teal:#19a98c;--stage:light-dark(#ec4f86,#7a2850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,44px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lede{color:var(--soft);margin:.5em 0 1.6em;max-width:60ch}
+.lang{display:flex;gap:4px;flex:none}.lang a{font-size:13px;font-weight:700;text-decoration:none;color:var(--soft);padding:4px 8px;border-radius:99px;border:1px solid var(--line)}.lang a[aria-current]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.draft{background:#19a98c;color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:Jua;font-size:22px;color:var(--pinkd);text-decoration:none;flex:none}
+.logo b{color:var(--teal);font-weight:400}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;text-decoration:none;padding:10px 12px;border-radius:99px;font-size:15px;color:var(--soft)}
+.menu a:hover,.menu a:focus-visible{background:var(--line);color:var(--ink)}
+.live{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#fff;text-decoration:none;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* 무대 */
+.stage{background:var(--stage);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.stage:before{content:"";position:absolute;inset:auto -10% -40px;height:190px;background:radial-gradient(60% 100% at 50% 100%,rgba(255,255,255,.35),transparent 70%)}
+.stage .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px;align-items:end;position:relative}
+.tagline{margin:0 0 10px;font-weight:700;font-size:16px;opacity:.95}
+.stage h1{font-size:clamp(40px,6vw,64px)}
+.stage p{font-size:17px;opacity:.95;max-width:34ch;margin:16px 0 22px}
+.stage .cta{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(36px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;text-decoration:none;font-weight:700;background:#fff;color:#c2305f;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.line{display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1vw,14px);height:clamp(300px,40vw,460px)}
+.line button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;transition:transform .25s}
+.line button:hover,.line button:focus-visible{transform:translateY(-8px)}
+.line button:focus-visible img{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
+.line img{height:92%;width:auto;filter:drop-shadow(0 10px 10px rgba(80,0,30,.25))}
+.line span{position:absolute;bottom:6px;background:var(--c);color:#fff;font-family:Jua;font-size:17px;padding:2px 12px;border-radius:99px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+/* 친구들 */
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pick button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--c);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.pick button[aria-selected=true]{background:var(--c);color:#fff}
+.pick button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tag{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);position:relative;overflow:hidden}
+.tag:before{content:"";position:absolute;inset:0 auto 0 0;width:300px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 55%,var(--card)));opacity:.9}
+.tag .fig2{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:360px}
+.tag .fig2 img{height:380px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.tag h3{font-size:clamp(34px,4vw,46px);color:var(--cd)}
+.who{color:var(--soft);margin:6px 0 14px}
+.quote{font-family:Jua;font-size:21px;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts dt{font-size:13px;color:var(--soft)}
+.facts dd{margin:2px 0 0}
+.cheer{display:inline-block;margin-top:18px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--cd);padding:8px 14px;border-radius:12px;font-weight:700}
+/* 이야기 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.ep .th{height:230px;overflow:hidden;background:var(--line)}
+.ep .th img{width:100%;height:auto;display:block}
+.ep .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ep small{color:var(--teal);font-weight:700}
+.ep h3{font-size:24px}
+.ep p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.ep .go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--pinkd)}
+.novel .th{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#8ed9c6,#19a98c);color:#fff;font-family:Jua;font-size:28px;text-align:center;padding:20px}
+/* 쇼츠 */
+.shorts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sh{flex:0 0 min(78%,220px);scroll-snap-align:start;aspect-ratio:9/14;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.sh:after{content:"▶";position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px}
+.sh b{font-family:Jua;font-weight:400;font-size:22px;line-height:1.15}
+.sh small{opacity:.9;margin-top:6px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{min-height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+/* 놀이터 */
+.play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pl{border-radius:24px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:220px;color:#fff}
+.pl h3{font-size:26px}
+.pl p{margin:0;opacity:.95}
+.pl .go{margin-top:auto;font-weight:700}
+.pl img{width:120px;height:auto;align-self:flex-end;margin-top:-10px}
+/* 팬 공간 */
+.fan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.box h3{font-size:26px;margin-bottom:10px}
+.box ol,.box ul{margin:0;padding-left:1.2em}
+.box li{margin:6px 0}
+.empty{border:2px dashed var(--line);border-radius:18px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.ht{min-height:48px;padding:6px 18px;border-radius:16px;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.ht small{font-weight:400;opacity:.9;font-size:13px}
+.ht:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.copied{color:var(--teal);font-weight:700}
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gd .ok{border-top:6px solid var(--teal)}.gd .no{border-top:6px solid var(--pink)}.gd .ask{border-top:6px solid #9c7fd1}
+.gd .mail{margin:14px 0 0;font-weight:700}
+.note{color:var(--soft);font-size:14px;margin-top:18px}
+@media(max-width:860px){.gd{grid-template-columns:1fr}}
+.kicker{margin:0 0 6px;font-weight:700;color:var(--teal);font-size:15px}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rank li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.rank .n{font-family:Jua;font-size:26px;color:var(--pinkd);text-align:center;line-height:1.2}
+.rank h3{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:17px;line-height:1.35}
+.rank .by{color:var(--soft);font-size:14px}
+.rank p{margin:4px 0 0;font-size:15px}
+.rank .why{display:inline-block;margin-top:6px;font-size:13px;color:var(--soft);background:var(--line);border-radius:8px;padding:2px 8px}
+.rank a.orig{flex:none;align-self:center;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.rank .noorig{align-self:center;font-size:13px;color:var(--soft);white-space:nowrap}
+.more{margin-top:14px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.how{color:var(--soft);font-size:14px;margin:0 0 14px}
+.lede .en,.rank .en,.how .en{display:block;font-size:.88em;opacity:.75;margin-top:4px}.upd{font-weight:700;margin:6px 0 12px}
+.feat{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;background:#111;color:#f2f2f2;border-radius:22px;padding:18px;margin-bottom:16px}
+.feat img{width:100%;height:auto;border-radius:12px;display:block}
+.feat h3{font-size:28px}.feat p{margin:8px 0 0;opacity:.9}.feat a{color:#fff;font-weight:700}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dates,.crit{list-style:none;margin:0;padding:0}
+.dates li{padding:8px 0;border-top:1px solid var(--line)}.dates b{display:block;font-family:Jua;font-weight:400;font-size:20px;color:var(--pinkd)}
+.crit li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.crit span{color:var(--soft)}
+.soft{color:var(--soft);font-size:15px}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.aw,.sub{grid-template-columns:1fr}}
+@media(max-width:600px){.rank li{grid-template-columns:36px minmax(0,1fr)}.rank a.orig,.rank .noorig{grid-column:2}.feat{grid-template-columns:110px minmax(0,1fr)}}
+footer{background:light-dark(#2a1a24,#0f0a12);color:#f6eaf0}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:6px 0;font-size:15px}
+footer .ai{grid-column:1/-1;border-top:1px solid #4a3442;padding-top:16px;font-size:14px;color:#cdb6c3}
+@media(max-width:860px){.stage .in{grid-template-columns:1fr}.stage .cta{padding-bottom:8px}.play{grid-template-columns:1fr}.fan{grid-template-columns:1fr}footer .in{grid-template-columns:1fr}}
+@media(max-width:600px){.menu{display:none}.line{height:300px;gap:0}.tag{grid-template-columns:1fr}.tag:before{width:auto;height:300px;inset:0 0 auto 0}.tag .fig2{min-height:280px}.tag .fig2 img{height:290px}.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#top">LURALAIN <b>24</b></a>
+  <div class="menu">
+    <a href="#friends">Our works</a><a href="#discover">Weekly AI Chart</a><a href="#awards">AI Awards</a><a href="#fan">Fan space</a><a href="#guide">Fan-work guide</a>
+  </div>
+  <span class="lang"><a href="../" hreflang="ko">한국어</a><a href="../en/" hreflang="en" aria-current="page">EN</a><a href="../ja/" hreflang="ja">日本語</a></span>
+  <a class="live" href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/live"><i></i>Watch live</a>
+</div></nav>
+
+<header class="band stage" id="top"><div class="in">
+  <div>
+    <p class="tagline">LURALAIN 24 · AI stories, music and videos with five friends, plus new creators</p>
+    <h1>A home for stories and songs made with AI</h1>
+    <p>Tori, Nabi, Yuna, Coco and Luna share the webtoons, novels and songs they make, and introduce AI works from around the world.</p>
+    <div class="cta">
+      <a class="btn" href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/live">Watch live now</a>
+      <a class="btn ghost" href="#discover">See the Weekly AI Chart</a>
+    </div>
+  </div>
+  <div class="line" id="line"></div>
+</div></header>
+
+<section class="band" id="friends"><div class="in">
+  <p class="kicker">Made by us</p>
+  <h2>The five friends</h2>
+  <p class="lede">The five who make and introduce the works on this site. Tap a picture or pick a name to switch the name tag.</p>
+  <div class="pick" id="pick" role="tablist" aria-label="Pick a friend"></div>
+  <article class="tag" id="tag" role="tabpanel" aria-live="polite"></article>
+</div></section>
+
+<section class="band" id="story" style="background:light-dark(#fdeef4,#211727)"><div class="in">
+  <h2>Webtoon & Novel</h2>
+  <p class="lede">Season 1: five people who first meet at an investing study group each start their own live show, chasing their dreams.</p>
+  <div class="grid">
+    <a class="ep" href="https://youtu.be/Xc5PJq36T3E"><div class="th"><img src="../ep01-top.jpg" alt="First scene of webtoon episode 1"></div>
+      <div class="tx"><small>Webtoon S1 · Ep. 1</small><h3>The Strange Study Group at the 2nd-Floor Café</h3><p>The day the five first meet. 29 panels.</p><span class="go">Watch as a Short</span></div></a>
+    <a class="ep" href="https://youtu.be/V34afkYo5sI"><div class="th"><img src="../ep02-top.jpg" alt="First scene of webtoon episode 2"></div>
+      <div class="tx"><small>Webtoon S1 · Ep. 2</small><h3>How Not to Lose</h3><p>A first solo stream, and not hiding mistakes. 12 panels.</p><span class="go">Watch as a Short</span></div></a>
+    <div class="ep novel"><div class="th">Novel S1 · Ch. 1</div>
+      <div class="tx"><small>Novel</small><h3>The Strange Study Group at the 2nd-Floor Café</h3><p>The same day as webtoon episode 1, through Tori's eyes. (Korean)</p><span class="go" style="color:var(--soft)">Reading page coming soon</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="shorts"><div class="in">
+  <h2>Shorts</h2>
+  <p class="lede">The five friends in short clips. Tap to open on YouTube.</p>
+  <div class="shorts" id="sh"></div>
+  <div class="row"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+</div></section>
+
+<section class="band" id="play" style="background:light-dark(#eaf8f4,#14211f)"><div class="in">
+  <h2>Playground</h2>
+  <p class="lede">Play a round while you watch the stream. Works on phones too. (Games are in Korean.)</p>
+  <div class="play">
+    <a class="pl" style="background:#d9608f" href="https://sites.google.com/view/24bc-news/game"><h3>Tori's Café Shift</h3><p>It's Coco's day off, so Tori covers the café. Take orders and make drinks.</p><span class="go">Play</span></a>
+    <a class="pl" style="background:#3f8fd6" href="https://sites.google.com/view/24bc-news/run"><h3>Star Candy Run Above the Clouds</h3><p>Pick a friend and ride a cloud board. Jump over the dark clouds!</p><span class="go">Play</span></a>
+    <div class="pl" style="background:#19a98c"><h3>Porong</h3><p>A baby sky whale the five raise together. It goes "porong" when it floats up.</p><img src="../porong.webp" alt="Porong"></div>
+  </div>
+</div></section>
+
+<section class="band" id="discover" style="background:light-dark(#f2f6ff,#141a26)"><div class="in">
+  <p class="kicker">AI works from around the world</p>
+  <h2>Weekly AI Chart</h2>
+  <p class="lede">Every week we rank AI-made music, films and dramas, up to 50 per category, with a short note from us. Until creators give permission, we only post the title, creator, our note and a link to the original.</p>
+  <p class="upd" id="chartupd"></p>
+  <div class="pick" id="cat" role="tablist" aria-label="Pick a category"></div>
+  <div id="catbody" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="awards"><div class="in">
+  <p class="kicker">Year-end special</p>
+  <h2>LURALAIN24 AI Awards 2026</h2>
+  <p class="lede">An awards show where the five friends judge this year's AI-made works. Scores and reviews are written by AI following our criteria; our team only checks rights, politics and religion.</p>
+  <div class="aw">
+    <div class="box"><h3>Schedule (KST)</h3><ul class="dates">
+      <li><b>Dec 14</b>Nominees announced</li><li><b>Dec 21–27</b>Live chat voting</li><li><b>Dec 30, 8 PM</b>Live awards show</li></ul></div>
+    <div class="box"><h3>Categories</h3><p>Music · Film · Drama · Animation · Music Video · Virtual Artist</p><p class="soft">Our show's own awards: Our Song · Best Chat Duo · Best Short · Viewers' Choice</p></div>
+    <div class="box"><h3>Criteria</h3><ul class="crit">
+      <li>Originality<span>Yuna</span></li><li>Direction<span>Nabi</span></li><li>Craft<span>Tori</span></li><li>Creative use of AI<span>Coco</span></li><li>Overall<span>Luna</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="submit" style="background:light-dark(#fdeef4,#211727)"><div class="in sub">
+  <div><p class="kicker">Opening soon</p><h2>Submit your AI work</h2>
+  <p class="lede">Send us something you made with AI, and the five friends will take a look and introduce it on the site and on stream. The form is on its way.</p></div>
+  <div class="box"><h3>What you'll need</h3><ul>
+    <li>Link to the original work and the creator's name (account)</li><li>The AI tools you used and what you did yourself</li><li>How much we may show: title and intro only / short clips too</li><li>How to reach you</li></ul>
+    <p class="soft">Contact: contact@luralain.com</p></div>
+</div></section>
+
+<section class="band" id="fan"><div class="in">
+  <h2>Fan space</h2>
+  <p class="lede">Made a drawing, story or video? Post it on your social media with a hashtag. We'll look around, pick works, and introduce them here and on stream.</p>
+  <div class="tags">
+    <button type="button" class="ht" data-t="#루라라인24팬아트">#루라라인24팬아트<small>Art (Korean tag)</small></button>
+    <button type="button" class="ht" data-t="#루라라인24팬픽">#루라라인24팬픽<small>Fanfic (Korean tag)</small></button>
+    <button type="button" class="ht" data-t="#LURALAIN24art">#LURALAIN24art<small>International fans</small></button>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+  <div class="fan">
+    <div class="box">
+      <h3>How we feature fan works</h3>
+      <ol>
+        <li>Post on X or Instagram with one of the hashtags above.</li>
+        <li>If we'd like to feature your work, we'll ask you first by comment or message. We only feature works you allow.</li>
+        <li>We always credit your name (account) and link to your original post.</li>
+        <li>Want it taken down? Just tell us anytime and we'll remove it right away.</li>
+      </ol>
+    </div>
+    <div class="empty"><div><b style="font-family:Jua;font-size:22px;color:var(--pinkd)">Waiting for our first fan work</b><br>Featured works will appear here, one by one.</div></div>
+  </div>
+</div></section>
+
+<section class="band" id="guide" style="background:light-dark(#f4f0ff,#1c1729)"><div class="in">
+  <h2>Fan-work guidelines</h2>
+  <p class="lede">Please follow these when you make something with the five friends. Within these rules, you don't need to ask us first.</p>
+  <div class="gd">
+    <div class="box ok"><h3>Go ahead</h3><ul>
+      <li>Fan art, fanfic, comics, doodles, GIFs</li>
+      <li>Use as a profile picture or wallpaper (personal use)</li>
+      <li>Share short clips of our streams or Shorts, with a link to the original video</li>
+      <li>Draw by referencing our official art</li>
+    </ul></div>
+    <div class="box no"><h3>Please don't</h3><ul>
+      <li>Revealing or sexual content, or excessive violence</li>
+      <li>Dragging in or putting down real people or groups</li>
+      <li>Using the characters for religious or political messages</li>
+      <li>Pretending to be official, or using our official logo as is</li>
+      <li>Re-uploading official art or videos almost unchanged</li>
+      <li>Using the characters for investment advice or product ads</li>
+    </ul></div>
+    <div class="box ask"><h3>Ask us first</h3><ul>
+      <li>Selling anything, such as merch or books</li>
+      <li>Activities under a company or shop name</li>
+      <li>Anything not listed here that you're unsure about</li>
+    </ul><p class="mail">contact@luralain.com</p></div>
+  </div>
+  <p class="note">All five friends are adults. These guidelines may change; if they do, we'll post the date of the change on this page.</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><h3>Watch</h3><ul>
+    <li><a href="https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g">YouTube LURALAIN 24</a></li>
+    <li><a href="https://www.instagram.com/luralain24/">Instagram @luralain24</a></li>
+    <li><a href="https://x.com/luralain24">X @luralain24</a></li>
+    <li><a href="https://www.tiktok.com/@luralain24">TikTok @luralain24</a></li></ul></div>
+  <div><h3>More</h3><ul>
+    <li><a href="https://sites.google.com/view/24bc-news">Stream tools & usage info (Korean)</a></li>
+    <li><a href="https://sites.google.com/view/24bc-news/privacy">Privacy policy (Korean)</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li>contact@luralain.com</li></ul></div>
+  <p class="ai">Made with AI tools.</p>
+</div></footer>
+
+<script>
+{
+const F=[
+ {id:'tori',n:'Tori',c:'#3fbf9a',cd:'light-dark(#1d8c6c,#6fe0bf)',ears:'White rabbit',role:'anchor',age:25,nick:'The clumsy anchor',q:'"Okay~ let\'s start today\'s news!"',one:'A pro on script, a klutz the moment it ends',mark:'Microphone',color:'Mint',hobby:'Reading news scripts out loud, karaoke',dream:'News anchor; for now, her own news stream',charm:'Her ears. Every mood shows on them',cheer:'Tori! Today\'s news!'},
+ {id:'nabi',n:'Nabi',c:'#2f3f7a',cd:'light-dark(#2f3f7a,#a9b7ff)',ears:'Black cat',role:'commentary',age:28,nick:'Senpai Nabi',q:'"Not bad."',one:'Cool, precise and principled, but kind inside',mark:'Watch',color:'Navy',hobby:'Clipping economy articles, sudoku',dream:'An economy show anyone can understand',charm:'Ear tips that turn red only when she praises someone',cheer:'Nabi! Numbers, precisely!'},
+ {id:'yuna',n:'Yuna',c:'#9c7fd1',cd:'light-dark(#6f50a8,#cdb7f5)',ears:'Brown fox',role:'venue & home',age:29,nick:'The boss, big sister',q:'"Let\'s have some tea first, then think."',one:'Everyone\'s big sister; her answers are always simple',mark:'Teacup',color:'Lavender',hobby:'Baking, houseplants, knitting',dream:'Turning the café\'s 2nd floor into a neighborhood studio',charm:'One clap and everyone goes quiet',cheer:'Yuna! Tea time!'},
+ {id:'coco',n:'Coco',c:'#f08a2c',cd:'light-dark(#c0610c,#ffb36b)',ears:'Golden puppy',role:'weather & cheering',age:23,nick:'Sunny',q:'"Tomorrow will totally be sunny!"',one:'A bubbly airhead: No. 1 at cheering, No. 1 at mistakes',mark:'Sun',color:'Tangerine',hobby:'Sky photos, guessing the weather, copying dances',dream:'Weather caster, starting with a weather stream',charm:'Her ahoge. It stands up on sunny days (she says)',cheer:'Coco! Sunny tomorrow!'},
+ {id:'luna',n:'Luna',c:'#1f8f96',cd:'light-dark(#156d73,#7fd6dc)',ears:'Navy cat',role:'broadcast & tech',age:24,nick:'The one who never switches off',q:'"……The stream won\'t go off."',one:'A quiet, low-key gamer and engineer',mark:'Power button',color:'Teal',hobby:'Games, fixing old laptops',dream:'A channel that never goes off, 24 hours a day',charm:'Talks fast with shining eyes when it\'s about tech',cheer:'Luna! Never off!'}
+];
+const S=[
+ {t:'Webtoon Ep. 1',s:'The Strange Study Group at the 2nd-Floor Café',u:'https://youtu.be/Xc5PJq36T3E',c:'#ec4f86'},
+ {t:'Webtoon Ep. 2',s:'How Not to Lose',u:'https://youtu.be/V34afkYo5sI',c:'#9c7fd1'},
+ {t:'Star Candy Run',s:'Game preview',u:'https://youtu.be/Ni-yL52mEMw',c:'#3f8fd6'},
+ {t:'Character talk',s:'More on our Shorts page',u:'https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/shorts',c:'#f08a2c'},
+ {t:'Today\'s Shorts',s:'Newest first',u:'https://www.youtube.com/channel/UC5eKdsmgK1nYbjRYhc4gl9g/shorts',c:'#1f8f96'}
+];
+const $=s=>document.querySelector(s);
+const line=$('#line'),pick=$('#pick'),tag=$('#tag');
+line.innerHTML=F.map(f=>`<button type="button" data-id="${f.id}" style="--c:${f.c}" aria-label="See ${f.n}'s name tag"><img src="../${f.id}-cut.webp" alt="${f.n}"><span>${f.n}</span></button>`).join('');
+pick.innerHTML=F.map(f=>`<button type="button" role="tab" data-id="${f.id}" style="--c:${f.c}">${f.n}</button>`).join('');
+function show(id,jump){
+  const f=F.find(x=>x.id===id)||F[0];
+  tag.style.setProperty('--c',f.c);tag.style.setProperty('--cd',f.cd);
+  tag.innerHTML=`<div class="fig2"><img src="../${f.id}-cut.webp" alt="${f.n}, full-body art"></div>
+  <div><h3>${f.n}</h3><p class="who">${f.ears} ears · ${f.age} · Team ${f.role} · Nickname: ${f.nick}</p>
+  <p class="quote">${f.q}</p>
+  <dl class="facts">
+   <div><dt>In one line</dt><dd>${f.one}</dd></div>
+   <div><dt>Dream</dt><dd>${f.dream}</dd></div>
+   <div><dt>Charm point</dt><dd>${f.charm}</dd></div>
+   <div><dt>Hobbies</dt><dd>${f.hobby}</dd></div>
+   <div><dt>Symbol</dt><dd>${f.mark}</dd></div>
+   <div><dt>Color</dt><dd>${f.color}</dd></div>
+  </dl><span class="cheer">Cheer · ${f.cheer}</span></div>`;
+  pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===f.id));
+  try{localStorage.setItem('fav',f.id)}catch(e){}
+  if(jump)$('#friends').scrollIntoView();
+}
+line.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+let fav='tori';try{fav=localStorage.getItem('fav')||'tori'}catch(e){}
+show(fav);
+const sh=$('#sh');
+sh.innerHTML=S.map(s=>`<a class="sh" style="--c:${s.c}" href="${s.u}"><b>${s.t}</b><small>${s.s}</small></a>`).join('');
+const step=d=>{const w=sh.firstElementChild.getBoundingClientRect().width+14;sh.scrollBy({left:d*w,behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const CAT=[{"id":"webtoon","n":"Webtoon & Novel","how":"","items":[]}];
+
+let CATS=CAT;const cat=$('#cat'),cb=$('#catbody');
+function tabs(){cat.innerHTML=CATS.map(c=>`<button type="button" role="tab" data-id="${c.id}" style="--c:var(--pink)">${c.n_en||c.n}</button>`).join('')}tabs();
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function row(x){return `<li><span class="n">${x.r}</span><div><h3>${esc(x.t)}</h3><span class="by">${esc(x.c_en||x.c)}</span>${(x.m_en||x.m)?`<p>${esc(x.m_en||x.m)}</p>`:''}<span class="why">${esc(x.b_en||x.b)}</span></div>${x.u?`<a class="orig" href="${esc(x.u)}">Original</a>`:'<span class="noorig">Link coming</span>'}</li>`}
+function showCat(id,all){
+  const c=CATS.find(x=>x.id===id)||CATS[0];
+  cat.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===c.id));
+  if(!c.items.length){cb.innerHTML='<div class="empty"><div><b style="font-family:Jua;font-size:22px;color:var(--pinkd)">Looking for AI webtoons and novels</b><br>We are choosing works to introduce. Have one to recommend? Tell us at contact@luralain.com.</div></div>';return}
+  const list=all?c.items:c.items.slice(0,10);
+  cb.innerHTML=(c.feat?`<div class="feat"><img src="../wachholz.jpg" alt="The Cinema That Never Was poster"><div><small>Poster shown with the creator's permission</small><h3>The Cinema That Never Was</h3><p>Mark Wachholz · YouTube Particle Panic · Instagram @mark_wachholz · X @Magiermogul</p><p><a href="https://youtu.be/dfludfofQGw">Watch the original</a></p></div></div>`:'')+
+   `<p class="how">${esc(c.how_en||c.how)}</p><ol class="rank">${list.map(row).join('')}</ol>`+
+   (c.items.length>10&&!all?`<button type="button" class="more" data-id="${c.id}">${c.items.length} items · See all</button>`:'');
+}
+cat.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCat(b.dataset.id)});
+cb.addEventListener('click',e=>{const b=e.target.closest('.more');if(b)showCat(b.dataset.id,true)});
+showCat('music');
+fetch('../charts/latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.cats||!d.cats.length)return;const w=CAT.find(x=>x.id==='webtoon');CATS=d.cats.concat(w?[w]:[]);tabs();showCat(CATS[0].id);const u=d.updated.split('-');$('#chartupd').textContent=`Updated ${d.updated}`}).catch(()=>{});
+document.querySelectorAll('.ht').forEach(b=>b.addEventListener('click',async()=>{const c=$('#copied');try{await navigator.clipboard.writeText(b.dataset.t);c.textContent=b.dataset.t+' copied'}catch(e){c.textContent='Press and hold to copy'}}));
+}
+</script>
+</body>
+</html>

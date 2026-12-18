@@ -122,6 +122,11 @@ nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-
 .gd .mail{margin:14px 0 0;font-weight:700}
 .note{color:var(--soft);font-size:14px;margin-top:18px}
 @media(max-width:860px){.gd{grid-template-columns:1fr}}
+.tt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tt li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tt b{font-variant-numeric:tabular-nums;color:var(--teal)}.tt small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.tt li.now{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink) inset}.tt li.now b:after{content:attr(data-now);display:block;font-size:11px;color:var(--pink)}
+.ttnote{color:var(--soft);font-size:14px;margin:12px 0 0}
 .kicker{margin:0 0 6px;font-weight:700;color:var(--teal);font-size:15px}
 .rank{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .rank li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
@@ -181,6 +186,14 @@ footer .ai{grid-column:1/-1;border-top:1px solid #4a3442;padding-top:16px;font-s
   </div>
   <div class="line" id="line"></div>
 </div></header>
+
+<section class="band" id="today" hidden><div class="in">
+  <p class="kicker">오늘의 편성표</p>
+  <h2 id="tthead"></h2>
+  <ul class="tt" id="tt"></ul>
+  <p class="ttnote" id="ttvid"></p>
+  <p class="ttnote">시간은 한국 시간이에요.</p>
+</div></section>
 
 <section class="band" id="friends"><div class="in">
   <p class="kicker">우리가 만든 작품</p>
@@ -380,6 +393,15 @@ showCat('music');
 fetch('charts/latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.cats||!d.cats.length)return;const w=CAT.find(x=>x.id==='webtoon');CATS=d.cats.concat(w?[w]:[]);tabs();showCat(CATS[0].id);const u=d.updated.split('-');$('#chartupd').textContent=`${+u[1]}월 ${+u[2]}일 업데이트 · Updated ${d.updated}`}).catch(()=>{});
 document.querySelectorAll('.ht').forEach(b=>b.addEventListener('click',async()=>{const c=$('#copied');try{await navigator.clipboard.writeText(b.dataset.t);c.textContent=b.dataset.t+' 복사했어요'}catch(e){c.textContent='길게 눌러 복사해 주세요'}}));
 }
+const SCH=['schedule/today-ko.txt','다음'];
+const q=x=>document.querySelector(x),ttx=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+fetch(SCH[0],{cache:'no-cache'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const L=t.split(/\r?\n/);const head=L[0].trim();let i=2,rows=[],prev=-1,add=0;
+ for(;i<L.length&&L[i].trim();i++){const m=L[i].match(/^(\d\d):(\d\d) (.*?)(?: \((.*)\))?$/);if(!m)continue;let mn=+m[1]*60+ +m[2];if(mn<prev)add=1440;prev=mn;rows.push({t:m[1]+':'+m[2],n:m[3],h:m[4]||'',m:mn+add})}
+ if(!rows.length)return;let vid='';for(i++;i<L.length&&L[i].trim();i++)vid+=(vid?' ':'')+L[i].trim();
+ const k=new Date(Date.now()+9*3600e3),bd=new Date(k.getTime()-7*3600e3),dm=head.match(/\((\d+)\/(\d+)/);let cur=-1;
+ if(dm&&+dm[1]===bd.getUTCMonth()+1&&+dm[2]===bd.getUTCDate()){let nm=k.getUTCHours()*60+k.getUTCMinutes();if(nm<420)nm+=1440;cur=rows.findIndex(r=>r.m>nm)}
+ q('#tthead').textContent=head;q('#tt').innerHTML=rows.map((r,j)=>`<li${j===cur?' class="now"':''}><b data-now="${SCH[1]}">${r.t}</b><span>${ttx(r.n)}${r.h?`<small>${ttx(r.h)}</small>`:''}</span></li>`).join('');
+ q('#ttvid').textContent=vid;q('#today').hidden=false}).catch(()=>{});
 </script>
 </body>
 </html>

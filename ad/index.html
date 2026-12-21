@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>당신만을 위한 광고 · LURALAIN 24</title>
-<meta name="description" content="LURALAIN 24 라이브 방송 광고(제품·지역·개인) 무료 시범 일정, 광고 스케줄, 제출 파일, 금지 내용 안내">
+<meta name="description" content="LURALAIN 24 라이브 방송 광고(제품·지역·개인) 신청 기간, 광고 스케줄, 제출 파일, 금지 내용 안내">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +46,19 @@ ul{padding-left:1.2em}li{margin:.2em 0}
 .slot b{display:block;font-size:16px}
 .slot.free{border-color:var(--teal)}.slot.free span{color:var(--teal);font-weight:700}
 .slot.full{opacity:.55;background:var(--line)}
+.cap{display:inline-flex;align-items:baseline;gap:8px;background:var(--pink);color:#fff;border-radius:16px;padding:10px 18px;margin:4px 0 14px}
+.cap b{font-size:28px}
+.slot.free{cursor:pointer}.slot.free:hover,.slot.free:focus-visible{outline:2px solid var(--teal)}
+.slot.past{opacity:.45}
+form.apply{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+form.apply label{display:grid;gap:4px;font-weight:700;font-size:15px}
+form.apply input,form.apply select,form.apply textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+form.apply .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){form.apply .row{grid-template-columns:1fr}}
+form.apply button{font:inherit;font-weight:700;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:12px 18px;cursor:pointer}
+form.apply button:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}.hp{position:absolute;left:-9999px}
+.msg{border-radius:12px;padding:10px 14px;background:var(--line)}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 </style>
 </head>
@@ -56,10 +69,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 <p style="font-weight:700">LURALAIN 24 광고 신청 안내</p>
 <p><b>생일 광고, 기념일 광고, 맛집 광고까지. 당신만의 광고를 원하는 시간에 라이브에서 틀어 드려요.</b></p>
 <p>시간당 한 번, 3분씩 나가요. 방송 3일 전까지 보내 주시면 방송에 반영합니다.</p>
-<p>다섯 친구가 24시간 진행하는 LURALAIN 24 라이브예요. 막 시작한 작은 방송이라 <b>1월 한 달은 무료 시범</b>으로 먼저 운영합니다.</p>
+<p>다섯 친구가 24시간 진행하는 LURALAIN 24 라이브예요. 1월에는 <b>한 달 10건</b>만 받아요.</p>
 <div class="when">
-<div><b>무료 시범 신청 기간</b><span>12월 22일(화) 10:00 ~ 12월 31일(목) 18:00</span></div>
-<div><b>시범 광고가 나가는 기간</b><span>2027년 1월 5일(화) 00:00 ~ 1월 31일(일) 23:59</span></div>
+<div><b>신청 기간</b><span>12월 22일(화) 10:00 ~ 12월 31일(목) 18:00</span></div>
+<div><b>광고가 나가는 기간</b><span>2027년 1월 5일(화) 00:00 ~ 1월 31일(일) 23:59</span></div>
 <div><b>광고 스케줄</b><span><a href="#schedule">빈 시간 보기 ↓</a></span></div>
 <div><b>보내 주실 때</b><span>방송 3일 전 18:00까지</span></div>
 </div>
@@ -83,11 +96,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 <h2>이렇게 나가요</h2>
 <p>광고는 라이브에서 <b>「당신만을 위한 광고」</b> 코너로, 원하시는 시간에 맞춰 <b>시간당 한 번</b> 나갑니다. 한 번은 3분이에요. 3분 동안 화면에 광고 카드(개인 광고는 문구 띠)와 광고 표시가 나오고, 진행 중인 친구가 문구를 한 번 읽어 드립니다.</p>
 
-<h2>1월 무료 시범</h2>
+<h2>한 달에 딱 10건</h2>
 <ul>
-<li>시범 기간에는 <b>돈을 받지 않습니다.</b> 신청 한 건당 하루 3분, 최대 3일까지 나갑니다.</li>
-<li>선착순 10건(개인 광고 5건, 지역·제품 광고 5건)까지 받습니다.</li>
-<li>시범이 끝나면 화면 모습과 진행 방식을 다듬어 다시 안내해 드릴게요.</li>
+<li><b>한 달에 10건만</b> 받아요. 선착순이고, 한 분당 한 달 2건까지 신청할 수 있어요. 남은 자리는 아래 스케줄 위에 보여요.</li>
+<li>신청 한 건은 고른 날짜·시간에 3분 한 번 나갑니다.</li>
+<li>1월에 먼저 운영해 본 뒤 화면 모습과 진행 방식을 다듬어 다시 안내해 드릴게요.</li>
 </ul>
 
 
@@ -96,57 +109,117 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 <li>광고는 유튜브 라이브 화면과 함께 송출되는 X·트위치 화면에도 같이 나가며, 읽어 드리는 목소리는 한국어입니다.</li>
 </ul>
 
-<h2 id="schedule">광고 스케줄</h2>
-<p>날짜를 누르면 시간마다 광고 자리가 비었는지 볼 수 있어요. 한 시간에 광고 하나만 나가요. 빈 시간을 골라 신청해 주세요.</p>
+<h2 id="schedule">광고 스케줄과 신청</h2>
+<div class="cap" id="capBox" aria-live="polite"><span>1월은 <strong>딱 10건</strong>만 받아요 · 남은 자리</span><b id="capLeft">10</b><span>건</span></div>
+<p>① 날짜를 누르고 ② 비어 있는 시간을 고른 뒤 ③ 아래 신청서를 쓰면 끝이에요. 한 시간에 광고 하나만 나가고, 10건이 차면 신청이 닫힙니다.</p>
 <div class="sch-days" id="schDays" role="group" aria-label="날짜 고르기"></div>
 <div class="sch-grid" id="schGrid"></div>
-<p class="note" id="schNote">신청이 확정되면 이 표에 바로 반영합니다. 누가 신청했는지는 표시하지 않아요.</p>
+<p class="note" id="schNote">신청하면 바로 이 표에 '검토 중'으로 막히고, 검토 뒤 메일을 드려요. 누가 신청했는지는 표시하지 않아요.</p>
+
+<h3 id="apply" style="margin-top:1.2em">신청서</h3>
+<form class="apply" id="applyForm" novalidate>
+<div class="msg" id="pick">위 스케줄에서 시간을 먼저 골라 주세요.</div>
+<input type="hidden" name="date"><input type="hidden" name="hour">
+<label>광고 종류<select name="kind" required>
+<option value="personal">개인 광고 (생일·기념일 축하)</option>
+<option value="local">지역 광고 (맛집·우리 동네 가게)</option>
+<option value="product">제품 광고 (제품·서비스)</option></select></label>
+<div class="row"><label>이름 또는 닉네임<input name="name" maxlength="40" required></label>
+<label>답장 받을 메일<input name="email" type="email" maxlength="80" required></label></div>
+<div class="biz hide row"><label>가게·제품 이름<input name="biz" maxlength="60"></label>
+<label>전화번호<input name="phone" type="tel" maxlength="20"></label></div>
+<label class="bizOnly hide">주소<input name="area" maxlength="100" placeholder="예: 서울 마포구 망원동 ○○길 12"></label>
+<label class="linkOnly hide">구매·소개 링크 <span class="note">(선택)</span><input name="link" type="url" maxlength="300" placeholder="https://"></label>
+<label>화면 문구 <span class="note">(40자 이내)</span><input name="screen" maxlength="40" required placeholder="예: 지민아 생일 축하해! 늘 고마워"></label>
+<label>친구가 읽어 드릴 문구 <span class="note" id="readMax">(80자 이내)</span><textarea name="read" rows="3" maxlength="120" required></textarea></label>
+<label>그림 파일 <span class="note">(선택 · 사진이나 로고 3장까지 · 나중에 메일로 보내셔도 돼요)</span><input name="files" type="file" accept="image/png,image/jpeg" multiple></label>
+<label>남길 말 <span class="note">(선택)</span><textarea name="memo" rows="2" maxlength="500"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consent" style="margin-top:6px"> <span><b>개인정보 수집·이용에 동의합니다.</b> 모으는 것: 이름(닉네임), 메일 주소. 쓰는 곳: 광고 접수와 연락. 보관: 광고가 나간 뒤 3개월이 지나면 지웁니다. 동의하지 않으시면 신청할 수 없어요.</span></label>
+<button type="submit" id="applyBtn" disabled>신청하기</button>
+<div class="msg hide" id="result" aria-live="polite"></div>
+</form>
 <script>
 (function(){
- var W='일월화수목금토';
+ var W='일월화수목금토',START='2027-01-05',END='2027-01-31',CAP=10,API='',state={booked:[],remaining:CAP},sel=null;
+ var $=function(id){return document.getElementById(id)},f=$('applyForm');
  function band(h){return h>=19&&h<=22?'저녁':h>=11&&h<=18?'낮':h>=7&&h<=10?'아침':'심야'}
- function draw(data){
-  var days=document.getElementById('schDays'),grid=document.getElementById('schGrid');
-  var taken={};(data.booked||[]).forEach(function(b){taken[b.date+'|'+b.hour]=1});
-  var d=new Date(data.start+'T00:00:00'),end=new Date(data.end+'T00:00:00'),list=[];
-  while(d<=end){list.push(new Date(d));d.setDate(d.getDate()+1)}
-  function key(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
-  function show(i){
-   Array.prototype.forEach.call(days.children,function(b,j){b.setAttribute('aria-pressed',j===i)});
-   grid.textContent='';var k=key(list[i]);
-   for(var h=0;h<24;h++){
-    var full=!!taken[k+'|'+h],el=document.createElement('div');
-    el.className='slot '+(full?'full':'free');
-    var t=document.createElement('b');t.textContent=String(h).padStart(2,'0')+':00 ~ '+String(h).padStart(2,'0')+':59';
-    var s2=document.createElement('span');s2.textContent=full?'마감':'신청 가능';
-    var n=document.createElement('div');n.className='note';n.textContent=band(h);
-    el.appendChild(t);el.appendChild(s2);el.appendChild(n);grid.appendChild(el);
-   }
-  }
-  list.forEach(function(x,i){var b=document.createElement('button');b.type='button';
-   b.textContent=(x.getMonth()+1)+'/'+x.getDate()+' ('+W[x.getDay()]+')';
-   b.addEventListener('click',function(){show(i)});days.appendChild(b)});
-  if(list.length)show(0);
-  if(data.updated)document.getElementById('schNote').textContent='마지막 반영: '+data.updated+'. 신청이 확정되면 이 표에 바로 반영합니다. 누가 신청했는지는 표시하지 않아요.';
+ function p2(n){return String(n).padStart(2,'0')}
+ function key(x){return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())}
+ function closed(k,h){var p=k.split('-').map(Number);return Date.now()>=Date.UTC(p[0],p[1]-1,p[2]-3,18-9)}
+ var list=[],d=new Date(START+'T00:00:00'),end=new Date(END+'T00:00:00');while(d<=end){list.push(new Date(d));d.setDate(d.getDate()+1)}
+ var cur=0;
+ function full(){return state.remaining<=0}
+ function show(i){cur=i;var days=$('schDays'),grid=$('schGrid');
+  Array.prototype.forEach.call(days.children,function(b,j){b.setAttribute('aria-pressed',j===i)});
+  grid.textContent='';var k=key(list[i]),taken={};state.booked.forEach(function(b){taken[b.date+'|'+b.hour]=1});
+  for(var h=0;h<24;h++){(function(h){
+   var t=!!taken[k+'|'+h],late=closed(k,h),ok=!t&&!late&&!full();
+   var el=document.createElement(ok?'button':'div');if(ok)el.type='button';
+   el.className='slot '+(t?'full':late?'past':ok?'free':'full');
+   var b=document.createElement('b');b.textContent=p2(h)+':00 ~ '+p2(h)+':59';
+   var s2=document.createElement('span');s2.textContent=t?'마감':late?'신청 기한 지남':full()?'10건 마감':'신청 가능';
+   var n=document.createElement('div');n.className='note';n.textContent=band(h);
+   el.appendChild(b);el.appendChild(s2);el.appendChild(n);
+   if(ok)el.addEventListener('click',function(){pick(k,h)});
+   grid.appendChild(el)})(h)}
  }
- fetch('schedule.json',{cache:'no-store'}).then(function(r){return r.json()}).then(draw)
- .catch(function(){draw({start:'2027-01-05',end:'2027-01-31',booked:[]})});
+ function pick(k,h){sel={date:k,hour:h};f.date.value=k;f.hour.value=h;
+  var x=new Date(k+'T00:00:00');$('pick').textContent='고른 시간: '+(x.getMonth()+1)+'월 '+x.getDate()+'일('+W[x.getDay()]+') '+p2(h)+':00 ~ '+p2(h)+':59 · '+band(h);
+  sync();$('apply').scrollIntoView({behavior:'smooth'})}
+ function sync(){$('applyBtn').disabled=!sel||full()||!f.consent.checked}
+ function kind(){var v=f.kind.value;document.querySelector('.biz').classList.toggle('hide',v==='personal');
+  document.querySelector('.bizOnly').classList.toggle('hide',v==='personal');
+  document.querySelector('.linkOnly').classList.toggle('hide',v!=='product');
+  $('readMax').textContent='('+({personal:80,local:100,product:120}[v])+'자 이내)';
+  f.screen.placeholder=v==='personal'?'예: 지민아 생일 축하해! 늘 고마워':v==='local'?'예: 망원동 ○○분식, 떡볶이가 맛있는 집':'예: 겨울 손난로 ○○, 따뜻하게 하루를'}
+ function paint(){$('capLeft').textContent=state.remaining;
+  if(full()){$('pick').textContent='1월 10건이 모두 찼어요. 신청해 주셔서 고맙습니다!';sel=null}
+  var days=$('schDays');if(!days.children.length)list.forEach(function(x,i){var b=document.createElement('button');b.type='button';
+   b.textContent=(x.getMonth()+1)+'/'+x.getDate()+' ('+W[x.getDay()]+')';b.addEventListener('click',function(){show(i)});days.appendChild(b)});
+  show(cur);sync()}
+ function load(){
+  var get=API?fetch(API+'?action=slots&month='+START.slice(0,7),{cache:'no-store'}):fetch('schedule.json',{cache:'no-store'});
+  return get.then(function(r){return r.json()}).then(function(j){state.booked=j.booked||[];
+   state.remaining=typeof j.remaining==='number'?j.remaining:Math.max(0,CAP-state.booked.length);paint()}).catch(paint)}
+ function readFile(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok({name:file.name,type:file.type,data:String(r.result).split(',')[1]})};r.onerror=no;r.readAsDataURL(file)})}
+ function say(t){var m=$('result');m.classList.remove('hide');m.textContent=t}
+ f.kind.addEventListener('change',kind);f.consent.addEventListener('change',sync);
+ f.addEventListener('submit',function(e){e.preventDefault();if(!sel)return say('스케줄에서 시간을 먼저 골라 주세요.');
+  var files=Array.prototype.slice.call(f.files.files||[]);
+  if(files.length>3)return say('그림은 3장까지 올릴 수 있어요.');
+  for(var i=0;i<files.length;i++){if(!/^image\/(png|jpeg)$/.test(files[i].type))return say('PNG나 JPG 그림만 올릴 수 있어요.');if(files[i].size>5*1024*1024)return say('그림 한 장이 너무 커요(5MB 넘음). 작은 사진으로 올리거나 메일로 보내 주세요.')}
+  var body={kind:f.kind.value,date:sel.date,hour:sel.hour,name:f.name.value,email:f.email.value,biz:f.biz.value,area:f.area.value,phone:f.phone.value,link:f.link.value,
+   screen:f.screen.value,read:f.read.value,memo:f.memo.value,website:f.website.value,consent:f.consent.checked};
+  if(!API){var sub='[당신만을 위한 광고] '+f.kind.options[f.kind.selectedIndex].text+' / '+sel.date+' '+sel.hour+'시';
+   var txt='날짜·시간: '+sel.date+' '+p2(sel.hour)+':00\n이름: '+body.name+'\n메일: '+body.email+'\n가게·제품: '+body.biz+'\n주소: '+body.area+'\n전화: '+body.phone+'\n링크: '+body.link+'\n화면 문구: '+body.screen+'\n읽어 드릴 문구: '+body.read+'\n남길 말: '+body.memo+'\n(그림이 있으면 이 메일에 첨부해 주세요)';
+   location.href='mailto:contact@luralain.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(txt);
+   return say('메일 앱이 열렸어요. 그대로 보내 주시면 접수됩니다.')}
+  $('applyBtn').disabled=true;say('보내는 중이에요…');
+  Promise.all(files.map(readFile)).then(function(fl){body.files=fl;
+   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(j.ok){say('신청됐어요! 접수 번호 '+j.id+'. 검토한 뒤 메일 드릴게요.'+(j.files?'':''));f.reset();sel=null;kind();$('pick').textContent='위 스케줄에서 시간을 먼저 골라 주세요.'}
+   else say(j.error||'신청이 안 됐어요. 다시 시도해 주세요.');return load()})
+  .catch(function(){say('신청이 안 됐어요. 잠시 뒤 다시 하거나 contact@luralain.com으로 메일 주세요.')}).then(sync)});
+ fetch('config.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){API=c.api||''}).catch(function(){}).then(function(){kind();load()});
 })();
 </script>
 
-<h2>미리 보내 주셔야 하는 것</h2>
-<p>광고 시작 <b>3일 전 18:00</b>까지 아래 자료를 메일로 보내 주세요. 하루 안에 검토해서 결과를 알려 드립니다.</p>
+<h2>신청할 때 적어 주실 것</h2>
+<p>서류는 필요 없어요. 아래만 신청서에 적어 주시면 됩니다. 방송 <b>3일 전 18:00</b>까지 신청해 주시면 방송에 반영해요.</p>
 <table>
-<tr><th>종류</th><th>글</th><th>그림 파일</th><th>서류</th></tr>
-<tr><td>개인</td><td>화면 문구 40자 이내<br>읽어 드릴 문구 80자 이내<br>보내는 분 이름(닉네임 가능)</td><td>없음</td><td>문구에 다른 사람 이름이 들어가면 그분이 동의했다는 확인</td></tr>
-<tr><td>지역</td><td>가게 이름, 동네(시·구·동까지)<br>한 줄 소개 40자 이내<br>읽어 드릴 문구 100자 이내</td><td>로고 PNG(투명 배경, 500×500 이상)<br>가게 사진 JPG/PNG 1장(1200×800 이상, 선택)</td><td>사업자등록증 사본</td></tr>
-<tr><td>제품</td><td>제품 이름, 소개 40자 이내<br>읽어 드릴 문구 120자 이내<br>구매·소개 링크 1개</td><td>제품 이미지 PNG/JPG(1080×1080 이상)<br>로고 PNG(투명 배경)</td><td>사업자등록증 사본<br>효과·성능을 말하는 경우 그 근거 자료<br>심의·인증이 필요한 제품은 그 서류</td></tr>
+<tr><th>종류</th><th>적어 주실 것</th><th>그림 (선택)</th></tr>
+<tr><td>개인 (생일·기념일)</td><td>화면에 띄울 문구, 친구가 읽어 드릴 문구, 보내는 분 이름(닉네임 가능)</td><td>필요 없어요</td></tr>
+<tr><td>지역 (맛집·가게)</td><td>가게 이름, 주소, 전화번호, 소개 문구</td><td>로고나 가게 사진이 있으면 올려 주세요</td></tr>
+<tr><td>제품</td><td>제품·회사 이름, 주소, 전화번호, 소개 문구 (링크는 있으면)</td><td>제품 사진이 있으면 올려 주세요</td></tr>
 </table>
 <ul class="note">
-<li>그림 파일은 한 장에 5MB 이하로 보내 주세요. 글자가 많은 그림은 방송 화면에서 잘 안 보여서, 글은 문구 칸에 따로 적어 주시는 게 좋아요.</li>
-<li><b>완성된 광고 영상이나 소리 파일은 받지 않습니다.</b> 유튜브 정책상 광고주가 만든 광고 영상을 방송 안에 넣을 수 없어서, 그림과 문구를 받아 우리 방송 화면 방식으로 보여 드립니다.</li>
-<li>다섯 친구는 AI 캐릭터라서 "직접 써 봤어요" 같은 사용 후기는 말하지 않습니다. 소개는 보내 주신 문구를 바탕으로 합니다.</li>
-<li>문구는 방송 말투에 맞게 조금 다듬을 수 있고, 바꾼 문구는 방송 전에 보여 드립니다.</li>
+<li>가게·제품은 적어 주신 이름·주소·전화번호로 실제 있는 곳인지 저희가 확인해요.</li>
+<li>그림이 없어도 괜찮아요. 글만으로 예쁜 광고 카드를 만들어 드려요.</li>
+<li><b>완성된 광고 영상이나 소리 파일은 받지 않아요.</b> 유튜브 정책상 광고주가 만든 광고 영상을 방송 안에 넣을 수 없어서, 글과 그림으로 우리 방송 화면에 맞춰 보여 드립니다.</li>
+<li>다섯 친구는 AI 캐릭터라서 "직접 먹어 봤어요·써 봤어요" 같은 후기는 말하지 않아요. 보내 주신 문구를 바탕으로 소개해요.</li>
+<li>문구는 방송 말투에 맞게 조금 다듬을 수 있어요.</li>
 </ul>
 
 <h2>이런 광고는 받지 않습니다</h2>
@@ -163,7 +236,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 <li>다단계, 확인되지 않은 고수익 부업</li>
 <li>다른 사람·회사를 비방하거나 놀리는 내용, 혐오 표현</li>
 <li>다른 사람의 상표·사진·캐릭터를 허락 없이 쓴 자료</li>
-<li>사실이 아니거나 과장된 효과("100% 낫는다", "무조건 돈 번다" 등)</li>
+<li>사실이 아니거나 과장된 효과("100% 낫는다", "무조건 수익 난다" 등)</li>
 <li>개인 광고에서 연락처, 주소, 얼굴 사진, 고백·저격처럼 상대가 원하지 않을 수 있는 내용</li>
 </ul>
 <p class="note">위에 없더라도 방송에 맞지 않는다고 판단되면 거절할 수 있습니다.</p>
@@ -171,11 +244,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px}
 
 <h2>신청 순서</h2>
 <ol class="step">
-<li>메일로 신청: <a href="mailto:contact@luralain.com?subject=%5B%EB%8B%B9%EC%8B%A0%EB%A7%8C%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EA%B4%91%EA%B3%A0%5D">contact@luralain.com</a> — 제목에 <b>[당신만을 위한 광고] 종류 / 원하는 날짜·시간</b>을 적어 주세요.</li>
-<li>자리 확인과 검토 결과를 메일로 알려 드립니다.</li>
-<li>승인 메일을 받으시면 예약이 확정됩니다.</li>
-<li>광고 시작 3일 전 18:00까지 자료를 보내 주시면, 방송 화면 미리보기를 보내 드립니다.</li>
-<li>정해진 날짜·시간에 광고가 나갑니다.</li>
+<li>위 <a href="#schedule">광고 스케줄</a>에서 비어 있는 날짜·시간을 골라요.</li>
+<li>신청서를 써요. 그림은 있으면 같이 올리고, 나중에 접수 번호와 함께 <a href="mailto:contact@luralain.com">contact@luralain.com</a>으로 보내셔도 돼요.</li>
+<li>신청하면 그 시간은 바로 '검토 중'으로 막혀요. 하루 안에 검토해서 메일로 알려 드립니다.</li>
+<li>승인되면 방송 화면 미리보기를 보내 드리고, 그 시간에 광고가 나갑니다.</li>
 </ol>
 
 <h2>알아 두실 점</h2>
